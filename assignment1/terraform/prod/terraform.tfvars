@@ -1,0 +1,5 @@
+environment               = "prod"
+owner                     = "arajagopal2"
+vpc_cidr                  = "10.63.0.0/16"
+instance_type             = "t3.micro"
+app_config_parameter_name = "/assignment1/app/db_password"
