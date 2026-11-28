@@ -109,19 +109,22 @@ The alarm configuration includes:
 
 This provides basic monitoring for sustained high CPU utilization.
 
-## 7. Deployment Evidence
+## ## 7. Deployment Evidence
 
-Evidence will be collected for:
+The following evidence was collected during the assignment:
 
-- Successful staging deployment.
-- Production reviewer approval and deployment.
-- GitHub Environment configuration.
-- Terraform outputs and web server access.
-- CloudWatch alarm configuration.
-- Separate S3 state objects.
-- Staging and production destruction.
+- Staging deployment screenshot showing the running Nginx web server.
+- Production deployment screenshot showing the running Nginx web server.
+- Successful GitHub Actions workflow runs for staging and production.
+- Production reviewer approval through the GitHub Environment protection rule.
+- Terraform outputs confirming the deployed VPC IDs, EC2 instance IDs, public IP addresses, and CloudWatch alarm names.
+- CloudWatch alarm verification showing both CPU utilization alarms in the `OK` state.
+- S3 listing confirming separate remote Terraform state files for staging and production.
+- Terraform teardown evidence confirming that all eight staging resources and all eight production resources were destroyed.
 
-Deployment results will be recorded after verification.
+Screenshots and teardown evidence are stored in `assignment1/evidence/` in the GitHub repository.
+
+Both environments were successfully destroyed after deployment verification.
 
 ## 8. Recommendation: GitHub Actions vs AWS-Native CI/CD
 
