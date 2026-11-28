@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'assignment1/**'
-      - '.github/workflows/assignment1-deploy.yml'
+      - 'assignment1/terraform/**'
 
 permissions:
   contents: read

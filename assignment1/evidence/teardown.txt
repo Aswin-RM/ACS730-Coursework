@@ -1,0 +1,11 @@
+Assignment 1 Terraform Teardown Evidence
+Date: November 27, 2026
+
+Staging:
+Destroy complete! Resources: 8 destroyed.
+
+Production:
+Destroy complete! Resources: 8 destroyed.
+
+Both environments were successfully destroyed using Terraform.
+Remote Terraform state was stored in the S3 backend.
