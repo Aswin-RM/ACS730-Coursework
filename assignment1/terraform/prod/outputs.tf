@@ -20,4 +20,5 @@ output "cloudwatch_alarm_name" {
 
 output "app_config_value_length" {
   value = module.web_stack.app_config_value_length
+  sensitive = true
 }
