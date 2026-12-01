@@ -1,0 +1,7 @@
+Golden AMI deployment timing
+AMI: ami-04f01f28dbd52fd5e
+Instance: i-0ea4f3716aa0c8c7a
+Public IP: 54.87.9.123
+Launch time: 2026-12-01T20:41:21+00:00
+First HTTP 200: 2026-12-01T20:41:43.359Z
+Launch-to-HTTP-200: 22.36 seconds
