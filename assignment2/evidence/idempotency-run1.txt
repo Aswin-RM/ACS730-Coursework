@@ -1,0 +1,3 @@
+First Ansible run:
+i-087154f90c573d53c : ok=8 changed=6 unreachable=0 failed=0
+i-0dcf86671f3fb6e18 : ok=8 changed=6 unreachable=0 failed=0

@@ -1,0 +1,94 @@
+name: Assignment 2 Ansible Deployment
+
+on:
+  push:
+    paths:
+      - 'assignment2/**'
+      - '.github/workflows/assignment2-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+  ANSIBLE_AWS_SSM_BUCKET_NAME: acs730-assignment2-ssm-983639779985
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: Install Ansible and AWS collections
+        run: |
+          python3 -m pip install --quiet "ansible-core>=2.16" boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+
+      - name: Install SSM Session Manager plugin
+        run: |
+          curl -sSfL -o /tmp/ssm.deb \
+            "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/ssm.deb
+
+      - name: Terraform init
+        working-directory: assignment2/terraform
+        run: terraform init -input=false
+
+      - name: Import existing Assignment 2 resources
+        working-directory: assignment2/terraform
+        run: |
+          SG_ID=$(aws ec2 describe-security-groups \
+            --filters "Name=tag:Name,Values=acs730-assignment2-sg" \
+            --query 'SecurityGroups[0].GroupId' --output text)
+          terraform import -input=false aws_security_group.web "$SG_ID"
+
+          for INDEX in 0 1; do
+            INSTANCE_ID=$(aws ec2 describe-instances \
+              --filters \
+                "Name=tag:Name,Values=acs730-assignment2-web-${INDEX}" \
+                "Name=instance-state-name,Values=running" \
+              --query 'Reservations[0].Instances[0].InstanceId' \
+              --output text)
+            terraform import -input=false "aws_instance.web[${INDEX}]" "$INSTANCE_ID"
+          done
+
+      - name: Terraform validate, plan and apply
+        working-directory: assignment2/terraform
+        run: |
+          terraform validate
+          terraform plan -input=false -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+      - name: Wait for SSM and configure web servers with Ansible
+        working-directory: assignment2/ansible
+        run: |
+          for i in $(seq 1 30); do
+            if ansible role_web -i inventory/assignment2.aws_ec2.yml \
+              -m ansible.builtin.ping; then
+              break
+            fi
+            if [ "$i" -eq 30 ]; then
+              echo "Instances did not become available through SSM"
+              exit 1
+            fi
+            echo "Waiting for SSM registration ($i/30)"
+            sleep 10
+          done
+          ANSIBLE_AWS_SSM_BUCKET_NAME="$ANSIBLE_AWS_SSM_BUCKET_NAME" ansible-playbook -i inventory/assignment2.aws_ec2.yml site.yml -l role_web
