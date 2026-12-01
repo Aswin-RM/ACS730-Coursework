@@ -1,0 +1,6 @@
+Ansible-managed instances: HTTP readiness check
+Tue Dec  1 20:38:55 UTC 2026
+=== 54.226.222.191 ===
+HTTP 200 | time_total=0.001955s
+=== 18.212.216.94 ===
+HTTP 200 | time_total=0.002435s
