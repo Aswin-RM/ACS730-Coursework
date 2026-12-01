@@ -1,0 +1,35 @@
+
+PLAY [Configure Assignment 2 web servers] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Install the packages the application needs] ******************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Create the unprivileged service account] *********************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Create the application directory] ****************************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Render the landing page from a template] *********************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Install the systemd unit from a template] ********************
+ok: [i-087154f90c573d53c]
+ok: [i-0dcf86671f3fb6e18]
+
+TASK [webserver : Enable the service and make sure it is running] **************
+ok: [i-0dcf86671f3fb6e18]
+ok: [i-087154f90c573d53c]
+
+PLAY RECAP *********************************************************************
+i-087154f90c573d53c        : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0dcf86671f3fb6e18        : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

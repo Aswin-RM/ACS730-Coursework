@@ -1,0 +1,8 @@
+Fresh Ansible deployment timing
+Instance: i-0fb672d3c4852e487
+Public IP: 54.90.149.103
+Source AMI: ami-000d209a4fc9822c4
+Launch time: 2026-12-01T20:55:56+00:00
+First HTTP 200: 2026-12-01T20:57:11.824Z
+Launch-to-HTTP-200: 75.82 seconds
+Ansible result: ok=8 changed=6 unreachable=0 failed=0
