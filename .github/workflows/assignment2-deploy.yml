@@ -13,7 +13,6 @@ permissions:
 env:
   AWS_REGION: us-east-1
   TF_IN_AUTOMATION: "true"
-  ANSIBLE_AWS_SSM_BUCKET_NAME: acs730-assignment2-ssm-983639779985
 
 jobs:
   deploy:
