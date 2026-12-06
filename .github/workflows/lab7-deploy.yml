@@ -70,7 +70,7 @@ jobs:
 
       - name: Collect deployment diagnostics
         if: always()
-        run: |
-          kubectl get all -n lab7 || true
-          kubectl describe deployment acs730-lab4 -n lab7 || true
-          kubectl get events -n lab7 --sort-by=.lastTimestamp || true
+        run: | 
+            kubectl get deployments,replicasets,pods,services -n lab7 || true
+            kubectl describe deployment acs730-lab4 -n lab7 || true
+            kubectl get events -n lab7 --sort-by=.lastTimestamp || true
