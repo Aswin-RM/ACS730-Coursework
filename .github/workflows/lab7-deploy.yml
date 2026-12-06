@@ -1,0 +1,76 @@
+name: Lab 7 Kubernetes Deployment
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab4/**'
+      - 'lab7/**'
+      - '.github/workflows/lab7-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Kind
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+
+    env:
+      KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+      IMAGE: acs730-lab4:${{ github.sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Kubernetes access
+        run: |
+          kubectl config current-context
+          kubectl auth can-i create deployments -n lab7
+
+      - name: Build Docker image
+        run: |
+          docker build -t "$IMAGE" ./lab4
+
+      - name: Load image into Kind
+        run: |
+          kind load docker-image "$IMAGE" --name acs730
+
+      - name: Apply Kubernetes configuration
+        run: |
+          kubectl apply -f lab7/k8s/configmap.yaml
+          kubectl apply -f lab7/k8s/deployment.yaml
+          kubectl apply -f lab7/k8s/service.yaml
+
+      - name: Update deployment image
+        run: |
+          kubectl set image deployment/acs730-lab4 \
+            app="$IMAGE" -n lab7
+
+      - name: Wait for deployment rollout
+        run: |
+          kubectl rollout status deployment/acs730-lab4 \
+            -n lab7 --timeout=120s
+
+      - name: Verify application health
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:30080/healthz; then
+              echo
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application health check failed"
+          exit 1
+
+      - name: Collect deployment diagnostics
+        if: always()
+        run: |
+          kubectl get all -n lab7 || true
+          kubectl describe deployment acs730-lab4 -n lab7 || true
+          kubectl get events -n lab7 --sort-by=.lastTimestamp || true

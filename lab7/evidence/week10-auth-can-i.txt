@@ -1,0 +1,15 @@
+Week 10 - RBAC Authorization Evidence
+Date: Sun Dec  6 16:01:29 UTC 2026
+
+Create deployments:
+yes
+Delete deployments:
+no
+Read secrets:
+no
+List nodes:
+Warning: resource 'nodes' is not namespace scoped
+
+no
+Create pods:
+no
