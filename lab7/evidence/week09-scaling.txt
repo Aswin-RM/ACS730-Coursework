@@ -1,0 +1,12 @@
+Week 9 - Kubernetes Scaling Evidence
+Date: Sun Dec  6 15:56:31 UTC 2026
+
+Deployment scaled to 3 replicas:
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+acs730-lab4   3/3     3            3           3m7s
+
+Pods:
+NAME                        READY   STATUS    RESTARTS   AGE
+acs730-lab4-98c56c6-84jkw   1/1     Running   0          25s
+acs730-lab4-98c56c6-scbk2   1/1     Running   0          3m7s
+acs730-lab4-98c56c6-z69mn   1/1     Running   0          3m7s

@@ -1,0 +1,22 @@
+Week 9 - Application Response Evidence
+Date: Sun Dec  6 15:54:49 UTC 2026
+
+Application endpoint:
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sun, 06 Dec 2026 15:54:49 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 29
+
+ACS730 Lab 4 -- version lab7
+
+Health endpoint:
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sun, 06 Dec 2026 15:54:49 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 33
+
+{"status":"ok","version":"lab7"}

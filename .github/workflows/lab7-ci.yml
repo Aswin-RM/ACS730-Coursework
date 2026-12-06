@@ -1,0 +1,24 @@
+name: Lab 7 Kubernetes CI
+
+on:
+  pull_request:
+    paths:
+      - 'lab7/**'
+      - '.github/workflows/lab7-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Kubernetes manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Kubernetes manifests
+        uses: docker://ghcr.io/yannh/kubeconform:v0.6.7
+        with:
+          args: -strict -summary lab7/k8s/
