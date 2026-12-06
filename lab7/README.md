@@ -56,8 +56,14 @@ Mitigations:
 
 - Residual risk: Anyone who can push to main or steals GitHub credentials can execute arbitrary code on the workstation as ec2-user, with access to LabRole and the Docker group (effectively root). These mitigations limit who can trigger the workflow, but they do not eliminate the runner's capabilities. An ephemeral runner or separate throwaway machine would reduce the risk.
 
+## Deployment failure test and results
+- Successful deployment: GitHub Actions built and loaded the image, completed the rollout, and received HTTP 200 from the health endpoint.
+- Failure test: The readiness probe was deliberately changed to /not-a-real-path. Kubernetes could not mark the new pod Ready, and the deployment workflow failed at the rollout gate.
+- Availability: The two previously healthy pods continued serving requests. The health endpoint returned HTTP 200 during the failed rollout.
+- Evidence: Successful deployment, failed deployment, runner status, deployment logs, and rollback verification are saved under lab7/evidence/.
+
 ## Rollback
-If a deployment fails, the previous working Deployment revision can be restored using kubectl rollout undo. The Git manifest must also be corrected through a pull request so that future deployments do not repeat the failure.
+The kubectl rollout undo command was exercised after the failed deployment. The previous ReplicaSet revision also contained the incorrect readiness probe, so the rollback did not complete successfully. The live Deployment was restored by patching the readiness probe to /healthz. Both replicas became Ready and the health endpoint returned HTTP 200. The Git manifest must also be corrected through a pull request to prevent the failure from recurring.
 
 ## Cleanup
 After collecting all evidence:
