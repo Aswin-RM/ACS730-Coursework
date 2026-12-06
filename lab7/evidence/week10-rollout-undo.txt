@@ -1,0 +1,16 @@
+Week 10 - Deployment Rollback Evidence
+Sun Dec  6 17:38:23 UTC 2026
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+2         <none>
+4         <none>
+5         <none>
+6         <none>
+
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+acs730-lab4   2/2     2            2           104m
+NAME                        READY   STATUS    RESTARTS   AGE
+acs730-lab4-98c56c6-9vpjz   1/1     Running   0          48s
+acs730-lab4-98c56c6-fkssj   1/1     Running   0          37s
+/healthz
+{"status":"ok","version":"lab7"}

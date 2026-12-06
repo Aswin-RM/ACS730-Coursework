@@ -1,0 +1,327 @@
+Deploy to Kind	Set up job	﻿2026-12-06T17:28:42.4025876Z Current runner version: '2.338.2'
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4041688Z Runner name: 'acs730-workstation'
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4043404Z Runner group name: 'Default'
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4045988Z Machine name: 'ip-172-31-20-65'
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4052577Z ##[group]GITHUB_TOKEN Permissions
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4066943Z Contents: read
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4068318Z Metadata: read
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4069508Z ##[endgroup]
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4074897Z Secret source: Actions
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4079090Z Cache mode: write
+Deploy to Kind	Set up job	2026-12-06T17:28:42.4081180Z Prepare workflow directory
+Deploy to Kind	Set up job	2026-12-06T17:28:42.5013593Z Prepare all required actions
+Deploy to Kind	Set up job	2026-12-06T17:28:42.5108574Z Getting action download info
+Deploy to Kind	Set up job	2026-12-06T17:28:42.6892575Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Deploy to Kind	Set up job	2026-12-06T17:28:43.0738703Z Complete job name: Deploy to Kind
+Deploy to Kind	Checkout repository	﻿2026-12-06T17:28:43.2248451Z ##[group]Run actions/checkout@v4
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2249991Z with:
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2250597Z   repository: Aswin-RM/ACS730-Coursework
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2256798Z   token: ***
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2257331Z   ssh-strict: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2257875Z   ssh-user: git
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2258430Z   persist-credentials: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2259035Z   clean: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2259593Z   sparse-checkout-cone-mode: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2260252Z   fetch-depth: 1
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2260869Z   fetch-tags: false
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2261743Z   show-progress: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2262329Z   lfs: false
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2262847Z   submodules: false
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2263418Z   set-safe-directory: true
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2264063Z   allow-unsafe-pr-checkout: false
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2265187Z env:
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2265811Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2266734Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.2267622Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5175845Z Syncing repository: Aswin-RM/ACS730-Coursework
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5180014Z ##[group]Getting Git version info
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5182172Z Working directory is '/home/ec2-user/actions-runner/_work/ACS730-Coursework/ACS730-Coursework'
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5184960Z [command]/usr/bin/git version
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5186024Z git version 2.50.1
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5189976Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5200103Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/efd4b09b-fb05-4552-adba-a4e12bf28a4a/.gitconfig'
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5204356Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/efd4b09b-fb05-4552-adba-a4e12bf28a4a' before making global git config changes
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5208198Z Adding repository directory to the temporary git global config as a safe directory
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5211350Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/ACS730-Coursework/ACS730-Coursework
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5216011Z [command]/usr/bin/git config --local --get remote.origin.url
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5217892Z https://github.com/Aswin-RM/ACS730-Coursework
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5222322Z ##[group]Removing previously created refs, to avoid conflicts
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5224701Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5226515Z refs/heads/main
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5229347Z [command]/usr/bin/git checkout --detach
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5231053Z HEAD is now at 7c68ced Merge pull request #17 from Aswin-RM/lab7
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5238679Z [command]/usr/bin/git branch --delete --force main
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5240828Z Deleted branch main (was 7c68ced).
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5248822Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5250125Z [command]/usr/bin/git submodule status
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5449023Z ##[group]Cleaning the repository
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5451618Z [command]/usr/bin/git clean -ffdx
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5504889Z [command]/usr/bin/git reset --hard HEAD
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5806953Z HEAD is now at 7c68ced Merge pull request #17 from Aswin-RM/lab7
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5814300Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5817230Z ##[group]Disabling automatic garbage collection
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5819389Z [command]/usr/bin/git config --local gc.auto 0
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5824294Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5826540Z ##[group]Setting up auth
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5829401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.5837166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.6213484Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.6299664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.6743920Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.6789171Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.7245519Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.7286309Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.7292360Z ##[group]Fetching the repository
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.7299766Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c32dc66fcf64c150f75cf54badbf1180cdd4d46b:refs/remotes/origin/main
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8668333Z From https://github.com/Aswin-RM/ACS730-Coursework
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8670929Z  + 7c68ced...c32dc66 c32dc66fcf64c150f75cf54badbf1180cdd4d46b -> origin/main  (forced update)
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8695245Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8697348Z ##[group]Determining the checkout info
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8699358Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8703397Z [command]/usr/bin/git sparse-checkout disable
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8754970Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8791957Z ##[group]Checking out the ref
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8796369Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8847237Z Warning: you are leaving 1 commit behind, not connected to
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8850142Z any of your branches:
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8852562Z 
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8853825Z   7c68ced Merge pull request #17 from Aswin-RM/lab7
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8855556Z 
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8856576Z If you want to keep it by creating a new branch, this may be a good time
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8858620Z to do so with:
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8859463Z 
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8860566Z  git branch <new-branch-name> 7c68ced
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8861886Z 
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8863298Z Switched to a new branch 'main'
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8864907Z branch 'main' set up to track 'origin/main'.
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8869994Z ##[endgroup]
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8919173Z [command]/usr/bin/git log -1 --format=%H
+Deploy to Kind	Checkout repository	2026-12-06T17:28:43.8954159Z c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Verify Kubernetes access	﻿2026-12-06T17:28:43.9229137Z ##[group]Run kubectl config current-context
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9230119Z ^[[36;1mkubectl config current-context^[[0m
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9230986Z ^[[36;1mkubectl auth can-i create deployments -n lab7^[[0m
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9241446Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9242255Z env:
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9242865Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9243805Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9244599Z ##[endgroup]
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:43.9876542Z lab7-deployer
+Deploy to Kind	Verify Kubernetes access	2026-12-06T17:28:44.0629349Z yes
+Deploy to Kind	Build Docker image	﻿2026-12-06T17:28:44.0716504Z ##[group]Run docker build -t "$IMAGE" ./lab4
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0717370Z ^[[36;1mdocker build -t "$IMAGE" ./lab4^[[0m
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0722530Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0724023Z env:
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0724957Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0726468Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.0727752Z ##[endgroup]
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4192374Z #0 building with "default" instance using docker driver
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4194385Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4195831Z #1 [internal] load build definition from Dockerfile
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4202154Z #1 transferring dockerfile: 634B done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4204249Z #1 DONE 0.0s
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4205059Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4206686Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.4322393Z #2 DONE 0.2s
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5113837Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5116502Z #3 [internal] load .dockerignore
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5120812Z #3 transferring context: 175B done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5123889Z #3 DONE 0.0s
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5125332Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5129113Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5133986Z #4 DONE 0.0s
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5135440Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5136477Z #5 [internal] load build context
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5138970Z #5 transferring context: 173B done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5143694Z #5 DONE 0.0s
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5145510Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5146612Z #6 [2/6] WORKDIR /app
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5148574Z #6 CACHED
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5149646Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5150536Z #7 [3/6] COPY requirements.txt ./
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5152657Z #7 CACHED
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5153729Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5155010Z #8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5157811Z #8 CACHED
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5158948Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5160367Z #9 [5/6] COPY app.py ./
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5162449Z #9 CACHED
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5163553Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5166464Z #10 [6/6] RUN useradd --system --no-create-home --uid 10001 appuser  && chown -R appuser:appuser /app
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5171238Z #10 CACHED
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5173307Z 
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5174370Z #11 exporting to image
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5176639Z #11 exporting layers done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5180660Z #11 writing image sha256:864024e75d496c0af8a5c58d5fa2c22f051647ea1f0ce4cf5cb4f3a3c81027b4 done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5188029Z #11 naming to docker.io/library/acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b done
+Deploy to Kind	Build Docker image	2026-12-06T17:28:44.5192155Z #11 DONE 0.0s
+Deploy to Kind	Load image into Kind	﻿2026-12-06T17:28:44.5315524Z ##[group]Run kind load docker-image "$IMAGE" --name acs730
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5317714Z ^[[36;1mkind load docker-image "$IMAGE" --name acs730^[[0m
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5322864Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5324146Z env:
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5325387Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5327396Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.5329184Z ##[endgroup]
+Deploy to Kind	Load image into Kind	2026-12-06T17:28:44.7237093Z Image with ID: sha256:864024e75d496c0af8a5c58d5fa2c22f051647ea1f0ce4cf5cb4f3a3c81027b4 already present on the node acs730-control-plane but is missing the tag docker.io/library/acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b. re-tagging...
+Deploy to Kind	Apply Kubernetes configuration	﻿2026-12-06T17:28:44.8397159Z ##[group]Run kubectl apply -f lab7/k8s/configmap.yaml
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8398508Z ^[[36;1mkubectl apply -f lab7/k8s/configmap.yaml^[[0m
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8400169Z ^[[36;1mkubectl apply -f lab7/k8s/deployment.yaml^[[0m
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8401410Z ^[[36;1mkubectl apply -f lab7/k8s/service.yaml^[[0m
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8406445Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8407403Z env:
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8408347Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8409592Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:44.8410701Z ##[endgroup]
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:45.1341619Z configmap/acs730-lab4-config unchanged
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:45.2942620Z deployment.apps/acs730-lab4 configured
+Deploy to Kind	Apply Kubernetes configuration	2026-12-06T17:28:45.7755907Z service/acs730-lab4 unchanged
+Deploy to Kind	Update deployment image	﻿2026-12-06T17:28:45.7947062Z ##[group]Run kubectl set image deployment/acs730-lab4 \
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7948446Z ^[[36;1mkubectl set image deployment/acs730-lab4 \^[[0m
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7949428Z ^[[36;1m  app="$IMAGE" -n lab7^[[0m
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7954005Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7954653Z env:
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7972725Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7974087Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Update deployment image	2026-12-06T17:28:45.7982479Z ##[endgroup]
+Deploy to Kind	Update deployment image	2026-12-06T17:28:46.1072164Z deployment.apps/acs730-lab4 image updated
+Deploy to Kind	Wait for deployment rollout	﻿2026-12-06T17:28:46.1210190Z ##[group]Run kubectl rollout status deployment/acs730-lab4 \
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1211547Z ^[[36;1mkubectl rollout status deployment/acs730-lab4 \^[[0m
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1212576Z ^[[36;1m  -n lab7 --timeout=120s^[[0m
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1217748Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1218450Z env:
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1219132Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1220172Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.1221057Z ##[endgroup]
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.3259752Z Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.3408353Z Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:28:46.3595400Z Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:30:46.2993694Z error: timed out waiting for the condition
+Deploy to Kind	Wait for deployment rollout	2026-12-06T17:30:46.3026652Z ##[error]Process completed with exit code 1.
+Deploy to Kind	Collect deployment diagnostics	﻿2026-12-06T17:30:46.3100851Z ##[group]Run kubectl get all -n lab7 || true
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3101421Z ^[[36;1mkubectl get all -n lab7 || true^[[0m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3101946Z ^[[36;1mkubectl describe deployment acs730-lab4 -n lab7 || true^[[0m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3102602Z ^[[36;1mkubectl get events -n lab7 --sort-by=.lastTimestamp || true^[[0m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3106545Z shell: /usr/bin/bash -e {0}
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3106946Z env:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3107285Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3107875Z   IMAGE: acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.3108356Z ##[endgroup]
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4214430Z Error from server (Forbidden): replicationcontrollers is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "replicationcontrollers" in API group "" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4215905Z NAME                               READY   STATUS    RESTARTS   AGE
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4217892Z Error from server (Forbidden): daemonsets.apps is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "daemonsets" in API group "apps" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4219333Z pod/acs730-lab4-55cfccf4f6-sfrgd   0/1     Running   0          2m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4221341Z Error from server (Forbidden): statefulsets.apps is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "statefulsets" in API group "apps" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4222726Z pod/acs730-lab4-596b764b7b-clrp4   1/1     Running   0          36m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4224940Z Error from server (Forbidden): horizontalpodautoscalers.autoscaling is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "horizontalpodautoscalers" in API group "autoscaling" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4226559Z pod/acs730-lab4-596b764b7b-k46z6   1/1     Running   0          36m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4228682Z Error from server (Forbidden): cronjobs.batch is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "cronjobs" in API group "batch" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4229728Z 
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4231043Z Error from server (Forbidden): jobs.batch is forbidden: User "system:serviceaccount:lab7:lab7-deployer" cannot list resource "jobs" in API group "batch" in the namespace "lab7"
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4232799Z NAME                  TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4233939Z service/acs730-lab4   NodePort   10.96.47.100   <none>        8000:30080/TCP   97m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4234528Z 
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4235125Z NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4239595Z deployment.apps/acs730-lab4   2/2     1            2           97m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4241995Z 
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4242546Z NAME                                     DESIRED   CURRENT   READY   AGE
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4243786Z replicaset.apps/acs730-lab4-55cfccf4f6   1         1         0       2m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4245218Z replicaset.apps/acs730-lab4-596b764b7b   2         2         2       36m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4246726Z replicaset.apps/acs730-lab4-7f4db69bb6   0         0         0       2m1s
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.4248419Z replicaset.apps/acs730-lab4-98c56c6      0         0         0       97m
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5226411Z Name:                   acs730-lab4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5227361Z Namespace:              lab7
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5228277Z CreationTimestamp:      Sun, 06 Dec 2026 15:53:25 +0000
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5229046Z Labels:                 <none>
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5229881Z Annotations:            deployment.kubernetes.io/revision: 4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5230649Z Selector:               app=acs730-lab4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5231561Z Replicas:               2 desired | 1 updated | 3 total | 2 available | 1 unavailable
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5232403Z StrategyType:           RollingUpdate
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5233081Z MinReadySeconds:        0
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5233927Z RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5235119Z Pod Template:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5235790Z   Labels:  app=acs730-lab4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5236356Z   Containers:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5236886Z    app:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5237389Z     Image:      acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5237906Z     Port:       8000/TCP
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5238473Z     Host Port:  0/TCP
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5240434Z     Liveness:   http-get http://:8000/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5241854Z     Readiness:  http-get http://:8000/not-a-real-path delay=5s timeout=1s period=5s #success=1 #failure=3
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5242852Z     Environment Variables from:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5243612Z       acs730-lab4-config  ConfigMap  Optional: false
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5244268Z     Environment:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5245199Z       APP_TOKEN:   <set to the key 'APP_TOKEN' in secret 'acs730-lab4-secret'>  Optional: false
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5246068Z     Mounts:        <none>
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5246709Z   Volumes:         <none>
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5247362Z   Node-Selectors:  <none>
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5282267Z   Tolerations:     <none>
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5309136Z Conditions:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5317206Z   Type           Status  Reason
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5340780Z   ----           ------  ------
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5356220Z   Available      True    MinimumReplicasAvailable
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5379769Z   Progressing    True    ReplicaSetUpdated
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5392592Z OldReplicaSets:  acs730-lab4-98c56c6 (0/0 replicas created), acs730-lab4-596b764b7b (2/2 replicas created), acs730-lab4-7f4db69bb6 (0/0 replicas created)
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5396098Z NewReplicaSet:   acs730-lab4-55cfccf4f6 (1/1 replicas created)
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5396999Z Events:
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5401645Z   Type    Reason             Age   From                   Message
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5402945Z   ----    ------             ----  ----                   -------
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5404436Z   Normal  ScalingReplicaSet  36m   deployment-controller  Scaled up replica set acs730-lab4-596b764b7b to 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5406450Z   Normal  ScalingReplicaSet  36m   deployment-controller  Scaled down replica set acs730-lab4-98c56c6 to 1 from 2
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5420196Z   Normal  ScalingReplicaSet  36m   deployment-controller  Scaled up replica set acs730-lab4-596b764b7b to 2 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5432303Z   Normal  ScalingReplicaSet  36m   deployment-controller  Scaled down replica set acs730-lab4-98c56c6 to 0 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5434602Z   Normal  ScalingReplicaSet  2m1s  deployment-controller  Scaled up replica set acs730-lab4-7f4db69bb6 to 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5437059Z   Normal  ScalingReplicaSet  2m    deployment-controller  Scaled down replica set acs730-lab4-7f4db69bb6 to 0 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.5456368Z   Normal  ScalingReplicaSet  2m    deployment-controller  Scaled up replica set acs730-lab4-55cfccf4f6 to 1 from 0
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6568718Z LAST SEEN   TYPE      REASON              OBJECT                              MESSAGE
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6570870Z 36m         Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled up replica set acs730-lab4-596b764b7b to 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6574014Z 36m         Normal    Scheduled           pod/acs730-lab4-596b764b7b-clrp4    Successfully assigned lab7/acs730-lab4-596b764b7b-clrp4 to acs730-control-plane
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6576855Z 36m         Normal    SuccessfulCreate    replicaset/acs730-lab4-596b764b7b   Created pod: acs730-lab4-596b764b7b-clrp4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6578933Z 36m         Normal    Started             pod/acs730-lab4-596b764b7b-clrp4    Started container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6580446Z 36m         Normal    Created             pod/acs730-lab4-596b764b7b-clrp4    Created container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6582925Z 36m         Normal    Pulled              pod/acs730-lab4-596b764b7b-clrp4    Container image "acs730-lab4:7c68ced1d640978d692c1a8b0c801a7820c66a84" already present on machine
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6586056Z 36m         Normal    SuccessfulDelete    replicaset/acs730-lab4-98c56c6      Deleted pod: acs730-lab4-98c56c6-scbk2
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6588010Z 36m         Normal    SuccessfulCreate    replicaset/acs730-lab4-596b764b7b   Created pod: acs730-lab4-596b764b7b-k46z6
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6590481Z 36m         Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled down replica set acs730-lab4-98c56c6 to 1 from 2
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6597722Z 36m         Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled up replica set acs730-lab4-596b764b7b to 2 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6602680Z 36m         Normal    Scheduled           pod/acs730-lab4-596b764b7b-k46z6    Successfully assigned lab7/acs730-lab4-596b764b7b-k46z6 to acs730-control-plane
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6606030Z 36m         Normal    Pulled              pod/acs730-lab4-596b764b7b-k46z6    Container image "acs730-lab4:7c68ced1d640978d692c1a8b0c801a7820c66a84" already present on machine
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6608750Z 36m         Normal    Killing             pod/acs730-lab4-98c56c6-scbk2       Stopping container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6610447Z 36m         Normal    Created             pod/acs730-lab4-596b764b7b-k46z6    Created container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6612130Z 36m         Normal    Started             pod/acs730-lab4-596b764b7b-k46z6    Started container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6613930Z 36m         Normal    Killing             pod/acs730-lab4-98c56c6-z69mn       Stopping container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6615974Z 36m         Normal    SuccessfulDelete    replicaset/acs730-lab4-98c56c6      Deleted pod: acs730-lab4-98c56c6-z69mn
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6618094Z 36m         Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled down replica set acs730-lab4-98c56c6 to 0 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6622109Z 36m         Warning   Unhealthy           pod/acs730-lab4-98c56c6-z69mn       Readiness probe failed: Get "http://10.244.0.6:8000/healthz": read tcp 10.244.0.1:53642->10.244.0.6:8000: read: connection reset by peer
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6626636Z 2m1s        Normal    SuccessfulCreate    replicaset/acs730-lab4-7f4db69bb6   Created pod: acs730-lab4-7f4db69bb6-9drh4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6629619Z 2m1s        Normal    Scheduled           pod/acs730-lab4-7f4db69bb6-9drh4    Successfully assigned lab7/acs730-lab4-7f4db69bb6-9drh4 to acs730-control-plane
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6632651Z 2m1s        Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled up replica set acs730-lab4-7f4db69bb6 to 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6634669Z 2m          Normal    Started             pod/acs730-lab4-7f4db69bb6-9drh4    Started container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6637391Z 2m          Normal    SuccessfulDelete    replicaset/acs730-lab4-7f4db69bb6   Deleted pod: acs730-lab4-7f4db69bb6-9drh4
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6640504Z 2m          Normal    SuccessfulCreate    replicaset/acs730-lab4-55cfccf4f6   Created pod: acs730-lab4-55cfccf4f6-sfrgd
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6642948Z 2m          Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled down replica set acs730-lab4-7f4db69bb6 to 0 from 1
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6645695Z 2m          Normal    Created             pod/acs730-lab4-7f4db69bb6-9drh4    Created container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6649132Z 2m          Normal    Scheduled           pod/acs730-lab4-55cfccf4f6-sfrgd    Successfully assigned lab7/acs730-lab4-55cfccf4f6-sfrgd to acs730-control-plane
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6651974Z 2m          Normal    Pulled              pod/acs730-lab4-7f4db69bb6-9drh4    Container image "acs730-lab4:v1" already present on machine
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6654910Z 2m          Normal    Pulled              pod/acs730-lab4-55cfccf4f6-sfrgd    Container image "acs730-lab4:c32dc66fcf64c150f75cf54badbf1180cdd4d46b" already present on machine
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6658307Z 2m          Normal    ScalingReplicaSet   deployment/acs730-lab4              Scaled up replica set acs730-lab4-55cfccf4f6 to 1 from 0
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6660469Z 119s        Normal    Created             pod/acs730-lab4-55cfccf4f6-sfrgd    Created container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6662830Z 119s        Normal    Killing             pod/acs730-lab4-7f4db69bb6-9drh4    Stopping container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6665064Z 119s        Normal    Started             pod/acs730-lab4-55cfccf4f6-sfrgd    Started container app
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6668511Z 91s         Warning   Unhealthy           pod/acs730-lab4-7f4db69bb6-9drh4    Readiness probe failed: HTTP probe failed with statuscode: 404
+Deploy to Kind	Collect deployment diagnostics	2026-12-06T17:30:46.6671535Z 10s         Warning   Unhealthy           pod/acs730-lab4-55cfccf4f6-sfrgd    Readiness probe failed: HTTP probe failed with statuscode: 404
+Deploy to Kind	Post Checkout repository	﻿2026-12-06T17:30:46.6841290Z Post job cleanup.
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8158256Z [command]/usr/bin/git version
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8339761Z git version 2.50.1
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8358771Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/fb61a5cd-54a9-4932-ad0e-66fe7b14e020/.gitconfig'
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8373308Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/fb61a5cd-54a9-4932-ad0e-66fe7b14e020' before making global git config changes
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8374926Z Adding repository directory to the temporary git global config as a safe directory
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8376249Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/ACS730-Coursework/ACS730-Coursework
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8436572Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.8490748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9040876Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9061159Z http.https://github.com/.extraheader
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9120842Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9196888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9756554Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy to Kind	Post Checkout repository	2026-12-06T17:30:46.9826888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy to Kind	Complete job	﻿2026-12-06T17:30:47.0634590Z Cleaning up orphan processes
+Deploy to Kind	Complete job	2026-12-06T17:30:47.1312242Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
