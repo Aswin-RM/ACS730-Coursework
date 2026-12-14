@@ -1,0 +1,33 @@
+ACS730 Lab 8 - IAM CreatePolicy Permission Test
+
+AWS identity:
+arn:aws:sts::983639779985:assumed-role/LabRole/i-052eff95311b5f6df
+
+Policy tested:
+lab8/policies/lab8-deploy-policy.json
+
+Initial result:
+MalformedPolicyDocument: The policy failed legacy parsing.
+
+Troubleshooting:
+- JSON syntax validation succeeded.
+- All six statements were accepted individually.
+- All 15 two-statement combinations were accepted.
+- All 20 three-statement combinations were accepted.
+- All 15 four-statement combinations were accepted.
+- All six five-statement combinations were accepted.
+- Rewriting the complete JSON with standard indentation resolved the parser error.
+
+Final result:
+aws iam create-policy successfully created:
+arn:aws:iam::983639779985:policy/acs730-lab8-deploy
+
+Permission finding:
+The LabRole in this environment was permitted to call iam:CreatePolicy.
+This differs from the expected AccessDenied result in the lab instructions.
+
+Cleanup:
+All temporary acs730-lab8-* IAM policies were deleted.
+A subsequent list-policies query returned no matching policies.
+
+No IAM policy remains deployed.

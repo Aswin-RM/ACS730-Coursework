@@ -1,0 +1,8 @@
+tfsec	fail	4s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519556/job/151295291954
+build	pass	25s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295394383
+image / build	pass	26s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295536613
+smoke	pass	11s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295536484
+static-checks	pass	4s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519615/job/151295292300
+summary	pass	5s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295684312
+test (3.11)	pass	18s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295292062
+test (3.12)	pass	7s	https://github.com/Aswin-RM/ACS730-Coursework/actions/runs/49181519552/job/151295292447

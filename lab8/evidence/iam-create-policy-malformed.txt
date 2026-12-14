@@ -1,0 +1,9 @@
+
+An error occurred (MalformedPolicyDocument) when calling the CreatePolicy operation: The policy failed legacy parsing
+
+Mon Dec 14 00:09:07 UTC 2026
+{
+    "UserId": "AROA6KBL75KI5Z4K73RVU:i-052eff95311b5f6df",
+    "Account": "983639779985",
+    "Arn": "arn:aws:sts::983639779985:assumed-role/LabRole/i-052eff95311b5f6df"
+}

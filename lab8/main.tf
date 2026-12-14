@@ -6,7 +6,11 @@ resource "aws_kms_key" "artifacts" {
   description         = "KMS key for ACS730 Lab 8 artifacts"
   enable_key_rotation = true
 }
-
+# Accepted risk: this bucket only holds regenerable tfsec and gitleaks reports
+# for ACS730 Lab 8. Versioning would bill for copies of files one command
+# rebuilds, and there is no record here worth recovering.
+# Author: Aswin Rajagopal. Date: 2026-12-13.
+# tfsec:ignore:aws-s3-enable-versioning
 resource "aws_s3_bucket" "artifacts" {
   bucket = "acs730-lab8-${var.owner}-artifacts"
 }
@@ -36,7 +40,6 @@ resource "aws_ebs_volume" "scratch" {
   size              = 8
   encrypted         = true
   kms_key_id        = aws_kms_key.artifacts.arn
-
   tags = {
     Name = "acs730-lab8-scratch"
   }
