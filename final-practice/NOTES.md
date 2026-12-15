@@ -1,9 +1,2 @@
-# Final Practice -- Notes
-
-## Task 5: the monitoring signal
-
-<!-- Replace this line with one sentence naming the signal your alarm or panel
-     watches, and what it would have told you about the broken Deployment in
-     Task 2 had it existed beforehand. -->
-
-TODO
+The CloudWatch StatusCheckFailed alarm would have alerted me if the EC2 instance running the application had an instance-level health failure, although it does not directly detect Kubernetes Pod readiness failures.
+I chose a threshold of 1 over two consecutive five-minute periods so that a sustained instance health failure triggers an alert rather than a brief transient issue.

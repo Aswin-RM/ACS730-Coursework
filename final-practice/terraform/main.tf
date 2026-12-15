@@ -76,11 +76,11 @@ resource "aws_security_group" "app" {
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "Kubernetes NodePort"
+    from_port   = 30080
+    to_port     = 30080
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_cidr]
   }
 
   egress {
@@ -104,4 +104,40 @@ output "vpc_id" {
 output "app_security_group_id" {
   description = "ID of the application security group."
   value       = aws_security_group.app.id
+}
+
+
+variable "allowed_cidr" {
+  description = "Trusted CIDR allowed to access NodePort"
+  type        = string
+}
+
+variable "monitor_instance_id" {
+  description = "EC2 instance ID to monitor"
+  type        = string
+}
+
+resource "aws_sns_topic" "alerts" {
+  name = "${var.project}-alerts"
+  tags = local.common_tags
+}
+
+resource "aws_cloudwatch_metric_alarm" "instance_health" {
+  alarm_name          = "${var.project}-instance-health"
+  alarm_description   = "EC2 instance status check failure"
+  namespace           = "AWS/EC2"
+  metric_name         = "StatusCheckFailed"
+  statistic           = "Maximum"
+  period              = 300
+  evaluation_periods  = 2
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+
+  dimensions = {
+    InstanceId = var.monitor_instance_id
+  }
+
+  alarm_actions = [aws_sns_topic.alerts.arn]
+  tags          = local.common_tags
 }

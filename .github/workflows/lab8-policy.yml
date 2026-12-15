@@ -17,11 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install tfsec 1.28.14
+      - name: Install tfsec --minimum-severity HIGH 1.28.14
         run: |
-          curl -sSfL --retry 5 -o /tmp/tfsec \
+          curl -sSfL --retry 5 -o /tmp/tfsec --minimum-severity HIGH \
             https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
-          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+          sudo install -m 0755 /tmp/tfsec --minimum-severity HIGH /usr/local/bin/tfsec
 
       - name: Scan lab8 at HIGH and above
-        run: tfsec lab8 --minimum-severity HIGH --no-color
+        run: tfsec --minimum-severity HIGH lab8 --minimum-severity HIGH --no-color
