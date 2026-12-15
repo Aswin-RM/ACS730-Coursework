@@ -36,11 +36,11 @@ jobs:
 
       - name: Install tfsec
         run: |
-          curl -sSL -o tfsec --minimum-severity HIGH \
+          curl -sSL -o tfsec \
             "https://github.com/aquasecurity/tfsec/releases/download/${TFSEC_VERSION}/tfsec-linux-amd64"
           chmod +x tfsec
-          sudo mv tfsec --minimum-severity HIGH /usr/local/bin/tfsec
-          tfsec --minimum-severity HIGH --version
+          sudo mv tfsec /usr/local/bin/tfsec
+          tfsec --version
 
       - name: Scan the Terraform
         run: tfsec --minimum-severity HIGH final-practice/terraform --no-color
